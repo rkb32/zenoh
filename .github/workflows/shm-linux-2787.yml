@@ -1,0 +1,23 @@
+name: shm-linux-2787
+
+on:
+  push:
+    branches: [fix/shm-idle-release-2787]
+  workflow_dispatch:
+
+jobs:
+  zenoh-shm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt -p zenoh-shm -- --check
+      - name: Clippy
+        run: cargo clippy -p zenoh-shm --all-targets -- -D warnings
+      - name: Unit tests
+        run: cargo test -p zenoh-shm
