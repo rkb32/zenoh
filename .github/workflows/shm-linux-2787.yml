@@ -20,3 +20,5 @@ jobs:
         run: cargo clippy -p zenoh-shm --all-targets -- -D warnings
       - name: Unit tests
         run: cargo test -p zenoh-shm
+      - name: Compile restart repro (test is ignored until the fix)
+        run: cargo test -p zenoh --features unstable,shared-memory --test shm_restart_2787 --no-run
