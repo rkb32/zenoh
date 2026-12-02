@@ -11,9 +11,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+      - name: Add components to pinned toolchain
+        run: rustup component add rustfmt clippy
       - uses: Swatinem/rust-cache@v2
       - name: Format check
         run: cargo fmt -p zenoh-shm -- --check
